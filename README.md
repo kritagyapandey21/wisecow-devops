@@ -26,7 +26,7 @@ curl -k https://wisecow.local
 TLS is terminated at the Ingress with a cert-manager issued certificate (secret `wisecow-tls`); HTTP redirects to HTTPS.
 
 ### CI/CD
-* Every push to `main` builds the image and pushes it to `ghcr.io/<owner>/wisecow` (`latest` and short-SHA tags). PRs build only.
+* Every push to `main` builds the image and pushes it to `ghcr.io/<owner>/<repo>` (`latest` and short-SHA tags). PRs build only.
 * The `deploy` job runs after a successful build, pins the new SHA tag in the Deployment and runs `kubectl apply` + rollout status.
   Add a repo secret **`KUBE_CONFIG`** (base64 of a kubeconfig reachable from GitHub runners); without it the deploy job is skipped.
 * If the GHCR package is private, make it public or add an imagePullSecret.

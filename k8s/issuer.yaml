@@ -1,0 +1,8 @@
+# Requires cert-manager (https://cert-manager.io). Self-signed issuer for the demo;
+# swap for a Let's Encrypt ClusterIssuer when using a real domain.
+apiVersion: cert-manager.io/v1
+kind: Issuer
+metadata:
+  name: wisecow-selfsigned
+spec:
+  selfSigned: {}
